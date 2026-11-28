@@ -30,40 +30,40 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 private val LightColor = lightColorScheme(
-    primary = Color(0xFF000000), // Black
-    onPrimary = Color(0xFFFFFFFF), // White
-    primaryContainer = Color(0xFFE0E0E0), // Light Gray
-    onPrimaryContainer = Color(0xFF000000), // Black
-    secondary = Color(0xFFf97910), // Orange
-    onSecondary = Color(0xFFFFFFFF), // White
-    secondaryContainer = Color(0xFFFFE8D6), // Pale Orange
-    onSecondaryContainer = Color(0xFF2B1700), // Dark Brown
-    tertiary = Color(0xFF009966), // Green
-    onTertiary = Color(0xFFFFFFFF), // White
-    tertiaryContainer = Color(0xFFA0F2D0), // Light Green
-    onTertiaryContainer = Color(0xFF00201A), // Dark Teal
-    error = Color(0xFFBA1A1A), // Red
-    errorContainer = Color(0xFFFFDAD6), // Light Red
-    onError = Color(0xFFFFFFFF), // White
-    onErrorContainer = Color(0xFF410002), // Dark Red
-    background = Color(0xFFFFFFFF), // White
-    onBackground = Color(0xFF1C1B1F), // Near Black
-    surface = Color(0xFFFFFFFF), // White
-    onSurface = Color(0xFF1C1B1F), // Near Black
-    surfaceVariant = Color(0xFFE7E0EC), // Light Purple Gray
-    onSurfaceVariant = Color(0xFF49454F), // Dark Gray
-    outline = Color(0xFF79747E), // Medium Gray
-    outlineVariant = Color(0xFFCAC4D0), // Light Gray
-    inverseSurface = Color(0xFF313033), // Dark Gray
-    inverseOnSurface = Color(0xFFF4EFF4), // Very Light Gray
-    inversePrimary = Color(0xFFC0C0C0), // Silver Gray
-    scrim = Color(0xFF000000), // Black
-    surfaceTint = Color(0xFF000000), // Black
-    surfaceContainerLowest = Color(0xFFFFFFFF), // White
-    surfaceContainerLow = Color(0xFFF7F7F7), // Very Light Gray
-    surfaceContainer = Color(0xFFF1F1F1), // Light Gray
-    surfaceContainerHigh = Color(0xFFEBEBEB), // Light Gray
-    surfaceContainerHighest = Color(0xFFE5E5E5), // Light Gray
+    primary = Color(0xFF6D28D9),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFEDE9FE),
+    onPrimaryContainer = Color(0xFF2E1065),
+    secondary = Color(0xFF7C3AED),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFE9DDFF),
+    onSecondaryContainer = Color(0xFF2E1065),
+    tertiary = Color(0xFF059669),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFA0F2D0),
+    onTertiaryContainer = Color(0xFF00201A),
+    error = Color(0xFFBA1A1A),
+    errorContainer = Color(0xFFFFDAD6),
+    onError = Color(0xFFFFFFFF),
+    onErrorContainer = Color(0xFF410002),
+    background = Color(0xFFF7F3FF),
+    onBackground = Color(0xFF1C1033),
+    surface = Color(0xFFF7F3FF),
+    onSurface = Color(0xFF1C1033),
+    surfaceVariant = Color(0xFFE9E0FA),
+    onSurfaceVariant = Color(0xFF4B3C6B),
+    outline = Color(0xFF7C6BA8),
+    outlineVariant = Color(0xFFD4C8EE),
+    inverseSurface = Color(0xFF2A1F45),
+    inverseOnSurface = Color(0xFFF3EEFF),
+    inversePrimary = Color(0xFFC4B5FD),
+    scrim = Color(0xFF000000),
+    surfaceTint = Color(0xFF6D28D9),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF1EAFF),
+    surfaceContainer = Color(0xFFEBE2FB),
+    surfaceContainerHigh = Color(0xFFE4D9F8),
+    surfaceContainerHighest = Color(0xFFDCCFF4),
 )
 
 private val DarkColor = darkColorScheme(
@@ -146,6 +146,8 @@ object ThemeManager {
 fun resolveDarkTheme(): Boolean {
     val mode by ThemeManager.themeMode.collectAsState()
     return when (mode) {
+        "1" -> false
+        "2" -> isSystemInDarkTheme()
         else -> true
     }
 }
