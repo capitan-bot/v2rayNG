@@ -185,7 +185,7 @@ private fun SubscriptionCard(
     val stateFlow = remember(group.id) { mainViewModel.serverGroupState(group.id) }
     val groupState by stateFlow.collectAsStateWithLifecycle()
     var expanded by rememberSaveable(group.id) { mutableStateOf(startExpanded) }
-    val title = group.remarks.ifBlank { "سرورها" }
+    val title = group.remarks.ifBlank { stringResource(R.string.cap_servers) }
     val scope = rememberCoroutineScope()
     val uriHandler = LocalUriHandler.current
 
@@ -224,8 +224,8 @@ private fun SubscriptionCard(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = if (lastUpdated.isNotEmpty()) "$lastUpdated  |  ${groupState.rows.size} سرور"
-                        else "${groupState.rows.size} سرور",
+                        text = if (lastUpdated.isNotEmpty()) "$lastUpdated  |  " + stringResource(R.string.cap_n_servers, groupState.rows.size)
+                        else stringResource(R.string.cap_n_servers, groupState.rows.size),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -295,7 +295,7 @@ private fun SubscriptionCard(
                         )
                         Text(
                             text = if (info.total > 0L) "${fmtBytes(info.used)}/${fmtBytes(info.total)}"
-                            else "${fmtBytes(info.used)} / نامحدود",
+                            else "${fmtBytes(info.used)} / " + stringResource(R.string.cap_unlimited),
                             color = Color.White,
                             fontSize = 11.sp,
                             textAlign = TextAlign.Center,
@@ -304,7 +304,7 @@ private fun SubscriptionCard(
                     }
                     Spacer(Modifier.width(10.dp))
                     Text(
-                        text = if (info.expire > 0L) fmtDate(info.expire) else "نامحدود",
+                        text = if (info.expire > 0L) fmtDate(info.expire) else stringResource(R.string.cap_unlimited),
                         color = if (expired) PingBad else AccentSoft,
                         fontSize = 12.sp,
                         maxLines = 1

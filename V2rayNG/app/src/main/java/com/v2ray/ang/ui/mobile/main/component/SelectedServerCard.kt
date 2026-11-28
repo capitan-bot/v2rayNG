@@ -57,7 +57,7 @@ fun SelectedServerCard(
     val title = row?.remarks?.takeIf { it.isNotBlank() } ?: "-"
     val initial = title.firstOrNull()?.toString()?.uppercase() ?: "?"
     val statusColor = if (isRunning) StatusOn else StatusOff
-    val statusText = if (isRunning) "متصل است" else "قطع است"
+    val statusText = if (isRunning) stringResource(R.string.cap_is_connected) else stringResource(R.string.cap_is_disconnected)
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
@@ -87,7 +87,7 @@ fun SelectedServerCard(
                 Spacer(Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "سرور انتخاب شده",
+                        text = stringResource(R.string.cap_selected_server),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -119,7 +119,7 @@ fun SelectedServerCard(
                 horizontalAlignment = Alignment.End
             ) {
                 Text(
-                    text = "وضعیت",
+                    text = stringResource(R.string.cap_status),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

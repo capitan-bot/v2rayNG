@@ -30,6 +30,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.v2ray.ang.R
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import com.v2ray.ang.ui.mobile.compose.AppDivider
 import com.v2ray.ang.ui.mobile.compose.LocalDarkTheme
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
@@ -51,71 +61,100 @@ internal val primaryDrawerItems = listOf(
     MainDestination.Subscriptions,
     MainDestination.PerAppProxy,
     MainDestination.Routing,
-    MainDestination.UserAssets,
     MainDestination.Settings
 )
 
 internal val drawerItems = primaryDrawerItems + listOf(
-    MainDestination.Promotion,
     MainDestination.Logcat,
-    MainDestination.CheckUpdate,
     MainDestination.BackupRestore,
     MainDestination.About
 )
 
+private fun persianLabel(d: MainDestination): Int = when (d) {
+    MainDestination.Subscriptions -> R.string.cap_subs
+    MainDestination.PerAppProxy -> R.string.cap_perapp
+    MainDestination.Routing -> R.string.cap_routing
+    MainDestination.Settings -> R.string.cap_settings
+    MainDestination.Logcat -> R.string.cap_logs
+    MainDestination.BackupRestore -> R.string.cap_backup
+    MainDestination.About -> R.string.cap_about
+    else -> R.string.app_name
+}
+
 @Composable
 fun MainDrawerContent(drawerState: DrawerState, onNavigate: (MainDestination) -> Unit) {
     val drawerScrollState = rememberScrollState()
+    val shape = RoundedCornerShape(16.dp)
 
-    ModalDrawerSheet(
-        drawerState = drawerState,
-        modifier = Modifier.fillMaxWidth(0.75f),
-        drawerContainerColor = MaterialTheme.colorScheme.surface
-    ) {
-        Column(
-            modifier = Modifier
-                .verticalScroll(drawerScrollState)
-                .verticalScrollbar(drawerScrollState)
+    CompositionLocalProvider(LocalLayoutDirection provides LocalLayoutDirection.current) {
+        ModalDrawerSheet(
+            drawerState = drawerState,
+            modifier = Modifier.fillMaxWidth(0.78f),
+            drawerContainerColor = MaterialTheme.colorScheme.surface
         ) {
-            Surface(
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(180.dp)
+                    .verticalScroll(drawerScrollState)
+                    .verticalScrollbar(drawerScrollState)
+                    .padding(bottom = 16.dp)
             ) {
-                Column(
+                Box(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(Color(0xFF3B1F7E), Color(0xFF1A0F36))
+                            )
+                        )
+                        .border(1.dp, Color(0xFF4C3A8A), RoundedCornerShape(20.dp))
+                        .padding(vertical = 22.dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    val isDarkTheme = LocalDarkTheme.current
-                    Image(
-                        painter = painterResource(R.mipmap.ic_launcher_foreground),
-                        contentDescription = null,
-                        modifier = Modifier.size(120.dp),
-                        colorFilter = if (isDarkTheme) {
-                            ColorFilter.tint(Color.White, BlendMode.SrcIn)
-                        } else {
-                            null
-                        }
-                    )
-                    Text(
-                        text = stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Image(
+                            painter = painterResource(R.mipmap.ic_launcher_foreground),
+                            contentDescription = null,
+                            modifier = Modifier.size(84.dp),
+                            colorFilter = ColorFilter.tint(Color.White, BlendMode.SrcIn)
+                        )
+                        Text(
+                            text = stringResource(R.string.app_name),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                        Text(
+                            text = stringResource(R.string.cap_tagline),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color(0xFFC4B5FD)
+                        )
+                    }
+                }
+                drawerItems.forEachIndexed { index, item ->
+                    if (index == primaryDrawerItems.size) AppDivider()
+                    NavigationDrawerItem(
+                        label = { Text(stringResource(persianLabel(item)), fontWeight = FontWeight.Medium) },
+                        selected = false,
+                        onClick = { onNavigate(item) },
+                        icon = {
+                            Icon(
+                                painterResource(item.iconRes),
+                                contentDescription = null,
+                                tint = Color(0xFFA855F7)
+                            )
+                        },
+                        shape = shape,
+                        colors = NavigationDrawerItemDefaults.colors(
+                            unselectedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurface
+                        ),
+                        modifier = Modifier
+                            .padding(NavigationDrawerItemDefaults.ItemPadding)
+                            .padding(vertical = 2.dp)
                     )
                 }
-            }
-            drawerItems.forEachIndexed { index, item ->
-                if (index == primaryDrawerItems.size) AppDivider()
-                NavigationDrawerItem(
-                    label = { Text(stringResource(item.labelRes)) },
-                    selected = false,
-                    onClick = { onNavigate(item) },
-                    icon = { Icon(painterResource(item.iconRes), contentDescription = null) },
-                    modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
-                )
             }
         }
     }

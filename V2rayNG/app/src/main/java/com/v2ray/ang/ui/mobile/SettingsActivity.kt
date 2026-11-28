@@ -1,5 +1,7 @@
 package com.v2ray.ang.ui.mobile
 
+import androidx.compose.ui.res.stringResource
+
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.compose.foundation.background
@@ -160,20 +162,20 @@ fun SettingsScreen(
     val languageValues = stringArrayResource(R.array.language_select_value).toList()
     val modeEntries = stringArrayResource(R.array.mode_entries).toList()
     val modeValues = stringArrayResource(R.array.mode_value).toList()
-    val themeEntries = listOf("تیره", "روشن", "خودکار (مثل گوشی)")
+    val themeEntries = listOf(stringResource(R.string.cap_theme_dark), stringResource(R.string.cap_theme_light), stringResource(R.string.cap_theme_auto))
     val themeValues = listOf("0", "1", "2")
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         topBar = {
             AppTopBar(
-                title = "تنظیمات",
+                title = stringResource(R.string.cap_settings),
                 onBackClick = onBackClick,
                 isLoading = isLoading
             )
         }
     ) { innerPadding ->
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        CompositionLocalProvider(LocalLayoutDirection provides LocalLayoutDirection.current) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -181,39 +183,39 @@ fun SettingsScreen(
                     .verticalScrollbar(scrollState)
                     .verticalScroll(scrollState)
             ) {
-                SettingsCard("تنظیمات اتصال") {
+                SettingsCard(stringResource(R.string.cap_set_connection)) {
                     SettingsSwitchItem(
-                        title = "اتصال خودکار هنگام روشن شدن گوشی",
+                        title = stringResource(R.string.cap_boot),
                         checked = isBooted,
                         onCheckedChange = { isBooted = it }
                     )
                     SettingsListItem(
-                        title = "حالت اتصال",
+                        title = stringResource(R.string.cap_mode),
                         entries = modeEntries,
                         values = modeValues,
                         selectedValue = mode,
                         onSelected = { mode = it }
                     )
                     SettingsMenuItem(
-                        title = "راهنمای حالت اتصال",
+                        title = stringResource(R.string.cap_mode_help),
                         onClick = onModeHelpClicked
                     )
                     SettingsSwitchItem(
-                        title = "پشتیبانی از IPv6",
+                        title = stringResource(R.string.cap_ipv6),
                         checked = ipv6Enabled,
                         onCheckedChange = { ipv6Enabled = it }
                     )
                     if (systemVpnSettingsAvailable) {
                         SettingsMenuItem(
-                            title = "تنظیمات VPN سیستم (اتصال همیشه روشن)",
+                            title = stringResource(R.string.cap_sys_vpn),
                             onClick = onSystemVpnSettingsClicked
                         )
                     }
                 }
 
-                SettingsCard("پروکسی") {
+                SettingsCard(stringResource(R.string.cap_proxy)) {
                     SettingsSwitchItem(
-                        title = "پروکسی محلی",
+                        title = stringResource(R.string.cap_local_proxy),
                         checked = enableLocalProxy,
                         enabled = !localProxyForced,
                         onCheckedChange = {
@@ -226,14 +228,14 @@ fun SettingsScreen(
                         }
                     )
                     SettingsEditItem(
-                        title = "پورت SOCKS",
+                        title = stringResource(R.string.cap_socks_port),
                         value = socksPort,
                         enabled = effectiveLocalProxy && !dynamicSocksPort,
                         keyboardNumber = true,
                         onValueChanged = { socksPort = it }
                     )
                     SettingsSwitchItem(
-                        title = "اشتراک پروکسی با دستگاه‌های شبکه",
+                        title = stringResource(R.string.cap_proxy_share),
                         checked = proxySharing,
                         enabled = effectiveLocalProxy,
                         onCheckedChange = { proxySharing = it }
@@ -242,40 +244,40 @@ fun SettingsScreen(
 
                 SettingsCard("DNS") {
                     SettingsEditItem(
-                        title = "DNS راه دور",
+                        title = stringResource(R.string.cap_dns_remote),
                         value = remoteDns,
                         onValueChanged = { remoteDns = it }
                     )
                     SettingsEditItem(
-                        title = "DNS داخلی",
+                        title = stringResource(R.string.cap_dns_domestic),
                         value = domesticDns,
                         onValueChanged = { domesticDns = it }
                     )
                     SettingsSwitchItem(
-                        title = "DNS محلی",
+                        title = stringResource(R.string.cap_dns_local),
                         checked = localDns,
                         enabled = isVpn,
                         onCheckedChange = { localDns = it }
                     )
                 }
 
-                SettingsCard("تست پینگ") {
+                SettingsCard(stringResource(R.string.cap_ping)) {
                     SettingsEditItem(
-                        title = "آدرس تست پینگ",
+                        title = stringResource(R.string.cap_ping_url),
                         value = delayTestUrl,
                         onValueChanged = { delayTestUrl = it }
                     )
                     SettingsEditItem(
-                        title = "تعداد تست هم‌زمان",
+                        title = stringResource(R.string.cap_ping_conc),
                         value = realPingConcurrency,
                         keyboardNumber = true,
                         onValueChanged = { realPingConcurrency = it }
                     )
                 }
 
-                SettingsCard("نمایش و رابط کاربری") {
+                SettingsCard(stringResource(R.string.cap_ui)) {
                     SettingsListItem(
-                        title = "تم برنامه",
+                        title = stringResource(R.string.cap_theme),
                         entries = themeEntries,
                         values = themeValues,
                         selectedValue = uiModeNight,
@@ -285,7 +287,7 @@ fun SettingsScreen(
                         }
                     )
                     SettingsListItem(
-                        title = "زبان برنامه",
+                        title = stringResource(R.string.cap_language),
                         entries = languageEntries,
                         values = languageValues,
                         selectedValue = language,
@@ -295,12 +297,12 @@ fun SettingsScreen(
                         }
                     )
                     SettingsSwitchItem(
-                        title = "نمایش سرعت در اعلان",
+                        title = stringResource(R.string.cap_speed_notif),
                         checked = speedEnabled,
                         onCheckedChange = { speedEnabled = it }
                     )
                     SettingsSwitchItem(
-                        title = "تأیید قبل از حذف",
+                        title = stringResource(R.string.cap_confirm_del),
                         checked = confirmRemove,
                         onCheckedChange = { confirmRemove = it }
                     )
@@ -308,31 +310,31 @@ fun SettingsScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
                 CollapsiblePreferenceGroupHeader(
-                    title = "پیشرفته",
+                    title = stringResource(R.string.cap_advanced),
                     expanded = advancedExpanded,
                     onExpandedChange = { advancedExpanded = it }
                 )
                 if (advancedExpanded) {
                     SettingsCardBody {
                         SettingsSwitchItem(
-                            title = "فرگمنت (کمک به عبور از فیلترینگ)",
+                            title = stringResource(R.string.cap_fragment),
                             checked = fragment,
                             onCheckedChange = { fragment = it }
                         )
                         SettingsEditItem(
-                            title = "طول فرگمنت",
+                            title = stringResource(R.string.cap_frag_len),
                             value = fragmentLength,
                             enabled = fragment,
                             onValueChanged = { fragmentLength = it }
                         )
                         SettingsEditItem(
-                            title = "فاصله‌ی فرگمنت",
+                            title = stringResource(R.string.cap_frag_int),
                             value = fragmentInterval,
                             enabled = fragment,
                             onValueChanged = { fragmentInterval = it }
                         )
                         SettingsSwitchItem(
-                            title = "Mux (چندگانه‌سازی اتصال)",
+                            title = stringResource(R.string.cap_mux),
                             checked = mux,
                             onCheckedChange = { mux = it }
                         )

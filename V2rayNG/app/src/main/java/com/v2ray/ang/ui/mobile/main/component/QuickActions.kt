@@ -1,5 +1,7 @@
 package com.v2ray.ang.ui.mobile.main.component
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -122,16 +124,16 @@ fun QuickActions(
                 .padding(horizontal = 16.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Tile("تست پینگ", Modifier.weight(1f), { onAction(MainAction.TestRealAllServers) }) {
+            Tile(stringResource(R.string.cap_ping), Modifier.weight(1f), { onAction(MainAction.TestRealAllServers) }) {
                 BoltGlyph(TileIcon)
             }
-            Tile("لیست سرورها", Modifier.weight(1f), onListClick) {
+            Tile(stringResource(R.string.cap_server_list), Modifier.weight(1f), onListClick) {
                 Icon(painterResource(R.drawable.ic_subscriptions_24dp), null, tint = TileIcon, modifier = Modifier.size(26.dp))
             }
-            Tile("اسکن QR", Modifier.weight(1f), { onAction(MainAction.ImportQRcode) }) {
+            Tile(stringResource(R.string.cap_scan_qr), Modifier.weight(1f), { onAction(MainAction.ImportQRcode) }) {
                 QrGlyph(TileIcon)
             }
-            Tile("اشتراک\u200Cگذاری", Modifier.weight(1f), {
+            Tile(stringResource(R.string.cap_share), Modifier.weight(1f), {
                 selectedGuid?.let { onAction(MainAction.ShareClipboard(it)) }
             }) {
                 Icon(painterResource(R.drawable.ic_share_24dp), null, tint = TileIcon, modifier = Modifier.size(26.dp))

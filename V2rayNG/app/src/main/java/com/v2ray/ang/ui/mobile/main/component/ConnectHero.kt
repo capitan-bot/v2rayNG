@@ -1,5 +1,7 @@
 package com.v2ray.ang.ui.mobile.main.component
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -198,8 +200,8 @@ private fun TrafficPanel(t: TrafficSnapshot, modifier: Modifier = Modifier) {
             }
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatCard("\u2193", DownColor, "دریافت", t.downTotal, t.downSpeed, Modifier.weight(1f))
-                StatCard("\u2191", UpColor, "ارسال", t.upTotal, t.upSpeed, Modifier.weight(1f))
+                StatCard("\u2193", DownColor, stringResource(R.string.cap_download), t.downTotal, t.downSpeed, Modifier.weight(1f))
+                StatCard("\u2191", UpColor, stringResource(R.string.cap_upload), t.upTotal, t.upSpeed, Modifier.weight(1f))
             }
         }
     }
@@ -348,7 +350,7 @@ fun ConnectHero(
                             CheckGlyph(color = NeonGreen, modifier = Modifier.size(40.dp))
                             Spacer(Modifier.height(8.dp))
                             Text(
-                                text = "متصل شد",
+                                text = stringResource(R.string.cap_connected),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White
@@ -365,13 +367,13 @@ fun ConnectHero(
                             PowerGlyph(color = Color.White, modifier = Modifier.size(52.dp))
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                text = "اتصال",
+                                text = stringResource(R.string.cap_connect),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White
                             )
                             Text(
-                                text = "برای اتصال کلیک کنید",
+                                text = stringResource(R.string.cap_tap_connect),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = Color(0xFFB9A8E8)
                             )
